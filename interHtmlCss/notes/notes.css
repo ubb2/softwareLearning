@@ -140,6 +140,106 @@ themes easily.
 
 /* 
 ----------------------------------------------------------------------
+Styling for the grid notes */
+
+.gridContainer1 {
+  margin: 30px;
+  display: grid;
+  /* defines the number of col/rows and also the size of them */
+  grid-template-rows: 50px 50px;
+  grid-template-columns: 50px 50px 50px;
+  /* shorthand to do both at once */
+  grid-template: 50px 50px / 50px 50px 50px;
+
+  /* if theres more content then defined rows, css will make new rows.
+  if we want for css to make new cols, grid-auto-flow: column should be used. 
+  the follow sets the values for the rows that are auto made.*/
+  grid-auto-rows: 50px;
+
+  /* gaps: adds gaps (called gutter or alley) */
+  /* column-gap adds gutters between the cols */
+  column-gap: 10px;
+  /* row-gap adds gutters between the rows */
+  row-gap: 20px;
+}
+
+.gridContainer1 > div {
+  border: 1px solid blue;
+}
+
+#house {
+  margin: 30px;
+  display: grid;
+  display: inline-grid;
+  grid-template: repeat(5, 60px) / repeat(5, 60px);
+  background-color: lightblue;
+}
+
+.room {
+  border: 1px solid;
+  font-size: 50%;
+  text-align: center;
+}
+
+#living-room {
+  /* uses grid lines to tell this child how much grid cells to take up */
+  grid-column-start: 1;
+  grid-column-end: 6;
+  grid-row-start: 1;
+  grid-row-end: 3;
+}
+
+#bathroom {
+  grid-column-start: 1;
+  grid-column-end: 2;
+  grid-row-start: 3;
+  grid-row-end: 6;
+}
+
+#bedroom {
+  grid-row-start: 3;
+  grid-row-end: 5;
+  grid-column-start: 2;
+  grid-column-end: 4;
+}
+
+#closet {
+  grid-row-start: 5;
+  grid-row-end: 6;
+  grid-column-start: 2;
+  grid-column-end: 4;
+}
+
+#kitchen {
+  /* shorthand */
+  grid-row: 3/6;
+  grid-column: 4/6;
+
+  /* 
+  we can also do
+  grid-area: 3/4/6/6;
+  grid-row-start / grid-column-start / grid-row-end / grid-column-end
+
+   */
+}
+/* 
+we can also use this:
+assigning each grid a keywork in the parent container via:
+(if we want to keep an grid empty we use ".")
+grid-template-areas:
+    "living-room living-room living-room living-room living-room"
+    "living-room living-room living-room living-room living-room"
+    "bedroom bedroom bathroom kitchen kitchen"
+    "bedroom bedroom bathroom kitchen kitchen"
+    "closet closet bathroom kitchen kitchen"    
+
+then in each child div, we use 
+grid-area: closet;
+or whatever keyword
+*/
+
+/* 
+----------------------------------------------------------------------
 Styling for the html notes */
 
 .svgs {
