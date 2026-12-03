@@ -34,21 +34,33 @@ function updateTable() {
     newAuthor.textContent = myLibrary[i].author;
     let newPages = document.createElement("td");
     newPages.textContent = myLibrary[i].pages;
-    let newRead = document.createElement("td");
+    let tableFinished = document.createElement("td");
     readBox = document.createElement("input");
     readBox.type = "checkbox";
     readBox.id = "readBox";
     readBox.checked = myLibrary[i].read == true;
     if (myLibrary[i].read) {
-      newRead.textContent = "yes!";
+      tableFinished.textContent = "yes!";
       readBox.value = "yes";
     } else {
-      newRead.textContent = "no";
+      tableFinished.textContent = "no";
       readBox.value = "no";
     }
-
-    newRead.append(readBox);
-    newBook.append(newId, newName, newAuthor, newPages, newRead);
+    removeButton = document.createElement("button");
+    removeButton.id = "removeButton";
+    removeButton.dataset.id = myLibrary[i].id;
+    removeButton.textContent = "remove";
+    tableRemove = document.createElement("td");
+    tableRemove.append(removeButton);
+    tableFinished.append(readBox);
+    newBook.append(
+      newId,
+      newName,
+      newAuthor,
+      newPages,
+      tableFinished,
+      tableRemove,
+    );
     tableLib.append(newBook);
   }
 }
@@ -64,23 +76,34 @@ newBookForm.addEventListener("submit", (e) => {
     bookData.get("read"),
   );
   updateTable();
+  newBookForm.reset();
 });
 
-bookTemp.addEventListener("change", (e) => {
-  let bookTemp = e.target.parentElement;
-  if (e.target.checked) {
-    bookTemp.textContent = "yes!";
-    readBox = document.createElement("input");
-    readBox.type = "checkbox";
-    readBox.id = "readBox";
-    readBox.checked = true;
-    bookTemp.append(readBox);
-  } else {
-    bookTemp.textContent = "no";
-    readBox = document.createElement("input");
-    readBox.type = "checkbox";
-    readBox.id = "readBox";
-    readBox.checked = false;
-    bookTemp.append(readBox);
+bookTemp.addEventListener("click", (e) => {
+  console.log(e.target.id);
+  if (e.target.id == "readBox") {
+    let bookTemp = e.target.parentElement;
+    if (e.target.checked) {
+      bookTemp.textContent = "yes!";
+      readBox = document.createElement("input");
+      readBox.type = "checkbox";
+      readBox.id = "readBox";
+      readBox.checked = true;
+      bookTemp.append(readBox);
+    } else {
+      bookTemp.textContent = "no";
+      readBox = document.createElement("input");
+      readBox.type = "checkbox";
+      readBox.id = "readBox";
+      readBox.checked = false;
+      bookTemp.append(readBox);
+    }
+  } else if (e.target.id == "removeButton") {
+    for (let i = 0; i < myLibrary.length; i++) {
+      if (myLibrary[i].id == e.target.dataset.id) {
+        myLibrary.splice(i, 1);
+      }
+    }
+    updateTable();
   }
 });
