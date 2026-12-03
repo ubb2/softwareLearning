@@ -9,5 +9,32 @@
     <link rel="stylesheet" href="./styleLib.css" />
   </head>
 
-  <body></body>
+  <body>
+    <h3>Library!!</h3>
+    <table class="lib">
+      <tr class="tableHeader">
+        <th>ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Pages</th>
+        <th>Finished</th>
+      </tr>
+    </table>
+    <h5>New book:</h5>
+    <form id="newBookForm">
+      <label for="title">Title:</label>
+      <input type="text" name="title" id="title" />
+
+      <label for="author">Author:</label>
+      <input type="text" name="author" id="author" />
+
+      <label for="pages">Number of pages:</label>
+      <input type="number" name="pages" id="pages" />
+
+      <label for="read">Finished:</label>
+      <input type="checkbox" name="read" id="read" />
+
+      <button type="submit">Submit new book</button>
+    </form>
+  </body>
 </html>
