@@ -1,0 +1,45 @@
+button {
+  all: unset;
+  outline: revert;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+#container {
+  display: grid;
+  grid-template-columns: 610px 1fr;
+  gap: 20px;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: 200px 200px 200px;
+  grid-template-rows: 200px 200px 200px;
+  gap: 5px;
+  background-color: black;
+}
+
+#box {
+  background-color: white;
+  text-align: center;
+  font-size: 100px;
+}
+
+#reset {
+  font-size: large;
+  background-color: lightgreen;
+  padding-bottom: 6px;
+  padding-top: 6px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+#reset:hover {
+  background-color: lightseagreen;
+}
+
+#playerTurn,
+#winState {
+  font-size: large;
+  margin-top: 10px;
+}
