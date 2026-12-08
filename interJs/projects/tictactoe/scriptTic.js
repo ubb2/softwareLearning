@@ -8,7 +8,7 @@ const winStateText = document.querySelector("#winState");
 
 // factory function for board
 function gameboard() {
-  // for board, 0 is empty, 1 is circles, 2 is Xs
+  // for board, 0 is empty, 1 is circles, 2 is crosses
   let board = [
     [0, 0, 0],
     [0, 0, 0],
@@ -19,7 +19,7 @@ function gameboard() {
   let gamestate = 0;
 
   // current player, starts with circle
-  // cricle is 1, 2x is 2
+  // circles is 1, crosses is 2
   let player = 1;
 
   //getter for gamestate
@@ -55,6 +55,7 @@ function gameboard() {
     return;
   };
 
+  // places the current player's symbol at r,c
   // r is row, c is col
   // board[r][c]
   const place = (r, c, target) => {
@@ -83,6 +84,7 @@ function gameboard() {
     return true;
   };
 
+  // checks the board if there is a win or tie.
   // r is row, c is col of the move that just happened.
   // need the move so we don't have the check every combination of "3 in a row",
   // only the "3 in a row"s that are changed by the most recent move.
@@ -177,6 +179,7 @@ container.addEventListener("click", (e) => {
   if (e.target.id === "box") {
     let r = -1;
     let c = -1;
+
     // checking row and col of the clicked spot
     if (e.target.classList.contains("row0")) {
       r = 0;
@@ -185,7 +188,6 @@ container.addEventListener("click", (e) => {
     } else {
       r = 2;
     }
-
     if (e.target.classList.contains("col0")) {
       c = 0;
     } else if (e.target.classList.contains("col1")) {
@@ -193,6 +195,7 @@ container.addEventListener("click", (e) => {
     } else {
       c = 2;
     }
+
     // placing on r, c
     board.place(r, c, e.target);
   }
@@ -233,7 +236,7 @@ boxes.forEach((box) => {
     r = Number(e.target.classList[0].at(-1));
     c = Number(e.target.classList[1].at(-1));
 
-    //putting a more transparent version of the move at the r,c
+    //putting a more transparent version of the symbol at the r,c
     if (board.checkSquare(r, c)) {
       if (board.getPlayerTurn() == 1) {
         e.target.textContent = "O";
@@ -248,9 +251,6 @@ boxes.forEach((box) => {
 //undoing the hover mechanic
 boxes.forEach((box) => {
   box.addEventListener("mouseleave", (e) => {
-    if (board.getGameState() != 0) {
-      return;
-    }
     r = Number(e.target.classList[0].at(-1));
     c = Number(e.target.classList[1].at(-1));
     if (board.checkSquare(r, c)) {
