@@ -1,5 +1,5 @@
 //globals
-const board = gameboard();
+
 const container = document.querySelector("#container");
 const boardPage = document.querySelector("#board");
 const boxes = boardPage.querySelectorAll(":scope > *");
@@ -9,7 +9,7 @@ const circlesScore = document.querySelector("#circlesScore");
 const crossesScore = document.querySelector("#crossesScore");
 
 // factory function for board
-function gameboard() {
+const board = (() => {
   // for board, 0 is empty, 1 is circles, 2 is crosses
   let board = [
     [0, 0, 0],
@@ -155,7 +155,7 @@ function gameboard() {
 
   // updates the box on the webpage with the correct sign
   // 1 is circles, 2 is Xs
-  updatePage = (target) => {
+  const updatePage = (target) => {
     if (player == 1) {
       target.textContent = "O";
     } else {
@@ -165,7 +165,7 @@ function gameboard() {
   };
 
   // marks the 3 in a row that won
-  markThree = (r1, c1, r2, c2, r3, c3) => {
+  const markThree = (r1, c1, r2, c2, r3, c3) => {
     for (const box of boardPage.children) {
       if (
         (box.classList.contains("row" + r1) &&
@@ -181,7 +181,7 @@ function gameboard() {
   };
 
   // updates the score
-  updateScore = (a) => {
+  const updateScore = (a) => {
     if (a == 1) {
       circle += 1;
       circlesScore.textContent = "Circles: " + circle;
@@ -199,7 +199,7 @@ function gameboard() {
   };
 
   return { getGameState, getPlayerTurn, checkSquare, reset, resetScore, place };
-}
+})();
 
 container.addEventListener("click", (e) => {
   // clicking on board to place
