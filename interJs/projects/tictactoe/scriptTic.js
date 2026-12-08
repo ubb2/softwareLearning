@@ -5,6 +5,8 @@ const boardPage = document.querySelector("#board");
 const boxes = boardPage.querySelectorAll(":scope > *");
 const playerTurnText = document.querySelector("#playerTurn");
 const winStateText = document.querySelector("#winState");
+const circlesScore = document.querySelector("#circlesScore");
+const crossesScore = document.querySelector("#crossesScore");
 
 // factory function for board
 function gameboard() {
@@ -21,6 +23,10 @@ function gameboard() {
   // current player, starts with circle
   // circles is 1, crosses is 2
   let player = 1;
+
+  //scores
+  let circle = 0;
+  let cross = 0;
 
   //getter for gamestate
   const getGameState = () => {
@@ -93,8 +99,8 @@ function gameboard() {
     // case 1: vertical (changes r)
     if (board[0][c] == board[1][c] && board[1][c] == board[2][c]) {
       gamestate = board[r][c];
-      console.log("df");
       markThree(0, c, 1, c, 2, c);
+      updateScore(gamestate);
       return;
     }
 
@@ -102,6 +108,7 @@ function gameboard() {
     if (board[r][0] == board[r][1] && board[r][1] == board[r][2]) {
       gamestate = board[r][c];
       markThree(r, 0, r, 1, r, 2);
+      updateScore(gamestate);
       return;
     }
 
@@ -113,6 +120,7 @@ function gameboard() {
     if (r == c && board[0][0] == board[1][1] && board[1][1] == board[2][2]) {
       gamestate = board[r][c];
       markThree(0, 0, 1, 1, 2, 2);
+      updateScore(gamestate);
       return;
     }
 
@@ -126,6 +134,7 @@ function gameboard() {
     ) {
       gamestate = board[r][c];
       markThree(2, 0, 1, 1, 0, 2);
+      updateScore(gamestate);
       return;
     }
 
@@ -171,7 +180,25 @@ function gameboard() {
     }
   };
 
-  return { getGameState, getPlayerTurn, checkSquare, reset, place };
+  // updates the score
+  updateScore = (a) => {
+    if (a == 1) {
+      circle += 1;
+      circlesScore.textContent = "Circles: " + circle;
+    } else {
+      cross += 1;
+      crossesScore.textContent = "Crosses: " + cross;
+    }
+  };
+
+  resetScore = () => {
+    cricles = 0;
+    cross = 0;
+    crossesScore.textContent = "Crosses: " + 0;
+    circlesScore.textContent = "Circles: " + 0;
+  };
+
+  return { getGameState, getPlayerTurn, checkSquare, reset, resetScore, place };
 }
 
 container.addEventListener("click", (e) => {
@@ -220,7 +247,12 @@ container.addEventListener("click", (e) => {
   } else if (board.getGameState() == 1) {
     winStateText.textContent = "Circles Won!";
   } else {
-    winStateText.textContent = "";
+    winStateText.textContent = "In progress";
+  }
+
+  // reset score button
+  if (e.target.id == "resetScore") {
+    board.resetScore();
   }
 });
 

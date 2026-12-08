@@ -25,21 +25,26 @@ button {
   font-size: 100px;
 }
 
-#reset {
+#reset,
+#resetScore {
   font-size: large;
   background-color: lightgreen;
   padding-bottom: 6px;
   padding-top: 6px;
   padding-left: 10px;
   padding-right: 10px;
+  margin-top: 10px;
 }
 
-#reset:hover {
+#reset:hover,
+#resetScore:hover {
   background-color: lightseagreen;
 }
 
 #playerTurn,
-#winState {
+#winState,
+#crossesScore,
+#circlesScore {
   font-size: large;
   margin-top: 10px;
 }
