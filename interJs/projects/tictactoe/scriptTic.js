@@ -204,24 +204,9 @@ const board = (() => {
 container.addEventListener("click", (e) => {
   // clicking on board to place
   if (e.target.id === "box") {
-    let r = -1;
-    let c = -1;
-
-    // checking row and col of the clicked spot
-    if (e.target.classList.contains("row0")) {
-      r = 0;
-    } else if (e.target.classList.contains("row1")) {
-      r = 1;
-    } else {
-      r = 2;
-    }
-    if (e.target.classList.contains("col0")) {
-      c = 0;
-    } else if (e.target.classList.contains("col1")) {
-      c = 1;
-    } else {
-      c = 2;
-    }
+    // getting row and col of the clicked box
+    let r = Number(e.target.classList[0].at(-1));
+    let c = Number(e.target.classList[1].at(-1));
 
     // placing on r, c
     board.place(r, c, e.target);
