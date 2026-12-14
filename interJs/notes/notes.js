@@ -149,3 +149,74 @@ console.log("--------- Classes ---------");
 me = new User("Joshua", "18", "7 2"); //very real
 console.log(me.random());
 console.log(User.staticMethod());
+
+//
+// --------- ES6 modules ---------
+//
+
+/* 
+Linking two js files to a html file would make global vars shared between the two.
+Before, to solve this people would put code not intended to be shared into an IIFE.
+Vars inside would be scoped into the IIFE.
+Vars inside but wanted in the global scope would be returned by the IIFE.
+*/
+
+/*
+ESM does this but better lol.
+ESM makes each file have its own private scope.
+ */
+// Importing and Exporting:
+// Two different types
+
+// Named exports:
+export const greeting = "Hello!";
+export const farewell = "Bye!";
+// or:
+const greeting2 = "Hello!2";
+const farewell2 = "Bye!2";
+export { greeting2, farewell2 };
+// Named imports:
+// must use {} -> syntax for named
+import { greeting2, farewell2 } from "./notes.js";
+
+// ----------
+// Default exports:
+// Unlike named exports/imports, a file can only default export one thing.
+// export default "Hello!10";     (commented cuz only one default export)
+// or
+const greeting3 = "Hello!3";
+export default greeting3;
+// Default imports:
+// no {} -> syntax for default
+import greeting3 from "./notes.js";
+
+//
+// --------- Npm ---------
+//
+
+/*
+Npm is a package manager.
+We can important packages (plugins, libaries, other tools) into our own code.
+
+package.json is what npm uses.
+this file contains information about the project, like name, dependencies, etc
+npm uses this file to download all the dependencies at the correct versions.
+*/
+
+//
+// --------- Builders/bundlers ---------
+//
+
+/* 
+Bundler takes an entry point and makes a dependency graph,
+and then combines all the needed code in a optimized way.
+
+two directories: src and dist
+src is all the code we write
+dist is the code and files that a bundler would output given the src directory
+
+if someone wanted to work on the website, they would only need the src directory,
+because they could use a bundler to build the same dist directory.
+
+if someone wanted to deploy the website, they would only need the dist directory.
+ */
