@@ -9,6 +9,8 @@ button {
   cursor: pointer;
 }
 
+/* header css */
+
 #header {
   background-color: grey;
   padding: 10px;
@@ -42,4 +44,34 @@ button {
 
 #nav button:hover {
   background-color: darkgray;
+}
+
+#content {
+  background-color: silver;
+  height: calc(100vh - 100px);
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* home css */
+
+#center {
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#text1 {
+  margin-bottom: 30px;
+  font-weight: bold;
+  font-size: 35px;
+}
+
+.homeText {
+  margin-top: 30px;
+  margin-bottom: 30px;
 }
