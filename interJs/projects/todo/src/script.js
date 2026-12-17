@@ -1,3 +1,3 @@
-import "./style.css";
+import "./styles.css";
 
-console.log("yoo");
+console.log("yoosv");
