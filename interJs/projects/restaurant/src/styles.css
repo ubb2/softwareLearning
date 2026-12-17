@@ -65,13 +65,14 @@ button {
   text-align: center;
 }
 
-#text1 {
+#title {
   margin-bottom: 30px;
   font-weight: bold;
   font-size: 35px;
 }
 
-.homeText {
+.text {
   margin-top: 30px;
   margin-bottom: 30px;
+  font-size: 20px;
 }
