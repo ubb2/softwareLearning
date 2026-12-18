@@ -9,6 +9,37 @@
   </head>
 
   <body>
-    <div id="testing">Testing</div>
+    <div id="header">
+      <div id="title">TO-DO</div>
+      <button type="button" id="presets">PRESETS</button>
+    </div>
+    <div id="tabs">
+      <button type="button" class="tab">New tab 1</button>
+      <button type="button" class="tab">New tab 2</button>
+    </div>
+
+    <div id="miniListContainer">
+      <div id="miniList">
+        <div id="miniListTitle">Tasks:</div>
+        <button type="button" class="task">Task 1</button>
+        <button type="button" class="task">Task 2</button>
+        <button type="button" class="task">Task 3</button>
+      </div>
+    </div>
+    <div id="realListContainer">
+      <div id="realList">
+        <div id="RealListTitle">Details:</div>
+        <div class="realTask">
+          <input
+            type="checkbox"
+            class="taskHeaderCheck"
+            id="task1"
+            name="task1"
+            value="no"
+          />
+          <label class="taskHeader" for="task1">Task 1</label>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
