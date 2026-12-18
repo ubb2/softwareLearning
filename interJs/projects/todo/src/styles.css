@@ -20,6 +20,10 @@ button {
   font-family: "ReenieBeanie";
 }
 
+[contenteditable]:focus {
+  outline: none;
+}
+
 /* formatting the global grid */
 body {
   min-height: 100vh;
@@ -54,7 +58,9 @@ body {
   margin-bottom: 15px;
 }
 
-#presets {
+#presets,
+#home,
+#edit {
   /* presets button */
   font-size: 28px;
 
@@ -62,7 +68,9 @@ body {
   margin-bottom: 2px;
 }
 
-#presets:hover {
+#presets:hover,
+#home:hover,
+#edit:hover {
   border-bottom: 2px solid black;
   margin-bottom: 0px;
 }
@@ -86,6 +94,7 @@ body {
 /* the actual tab buttons */
 .tab {
   min-height: 40px;
+  min-width: 180px;
   text-align: center;
 
   font-size: 25px;
@@ -168,18 +177,48 @@ body {
 
   margin-left: 20px;
   padding-left: 10px;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 
   width: calc(100% - 90px);
   border-bottom: 2px solid black;
 }
 
-/* task headers */
-.taskHeader {
-  font-size: 30px;
+/* div that contents the entire task in the real list */
+.realTask {
   margin-left: 5px;
 }
 
+/* task header name */
+.taskHeaderName {
+  font-size: 30px;
+  margin-bottom: 10px;
+  margin-left: 10px;
+}
+
+/* task header check mark */
 .taskHeaderCheck {
   margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+/* task specifics */
+.taskSpec {
+  font-size: 25px;
+  margin-left: 40px;
+
+  /* formatting contents */
+  display: flex;
+  flex-direction: column;
+}
+
+.taskDesc {
+  margin-bottom: 10px;
+}
+
+.taskStep {
+  margin-bottom: 10px;
+}
+
+.taskStepName {
+  margin-left: 10px;
 }
