@@ -27,6 +27,7 @@ button {
 /* formatting the global grid */
 body {
   min-height: 100vh;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 200px 1fr;
   grid-template-rows: 100px 40px 1fr;
@@ -109,21 +110,18 @@ body {
 /* just a container for mini list */
 #miniListContainer {
   background-color: antiquewhite;
-  display: flex;
-  align-items: center;
 }
 
 /* just a container for real list */
 #realListContainer {
   background-color: antiquewhite;
-  display: flex;
-  align-items: center;
+  min-height: 0px;
 }
 
 /* mini list (contains tasks on the left side)*/
 #miniList {
   min-width: 100%;
-  min-height: calc(100% - 50px);
+  margin-top: 20px;
 
   /* separator */
   border-right: 2px solid black;
@@ -163,7 +161,9 @@ body {
 /* the real list (contains tasks in detail and the actual checklist)*/
 #realList {
   min-width: 100%;
-  min-height: calc(100% - 50px);
+  height: 100%;
+
+  margin-top: 20px;
 
   /* formatting contents */
   display: flex;
@@ -184,25 +184,25 @@ body {
 }
 
 /* div that contents the entire task in the real list */
-.realTask {
+.taskContainer {
   margin-left: 5px;
 }
 
 /* task header name */
-.taskHeaderName {
+.taskTitle {
   font-size: 30px;
   margin-bottom: 10px;
   margin-left: 10px;
 }
 
 /* task header check mark */
-.taskHeaderCheck {
+.taskCheck {
   margin-left: 20px;
   margin-bottom: 15px;
 }
 
-/* task specifics */
-.taskSpec {
+/* task detaisl */
+.taskDetails {
   font-size: 25px;
   margin-left: 40px;
 
@@ -215,10 +215,15 @@ body {
   margin-bottom: 10px;
 }
 
-.taskStep {
+.step {
   margin-bottom: 10px;
 }
 
-.taskStepName {
+.stepTitle {
   margin-left: 10px;
+}
+
+.allTasks {
+  overflow-y: scroll;
+  height: calc(100vh - 222px);
 }

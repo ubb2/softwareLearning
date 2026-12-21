@@ -124,6 +124,38 @@ function tab() {
     d2.def();
     addTask(0, d);
     addTask(1, d2);
+
+    let d3 = task();
+    d3.def();
+    addTask(2, d3);
+
+    let d4 = task();
+    d4.def();
+    addTask(3, d4);
+
+    let d5 = task();
+    d5.def();
+    addTask(4, d5);
+
+    let d6 = task();
+    d6.def();
+    addTask(5, d6);
+
+    let d7 = task();
+    d7.def();
+    addTask(6, d7);
+
+    let d8 = task();
+    d8.def();
+    addTask(7, d8);
+
+    let d9 = task();
+    d9.def();
+    addTask(8, d9);
+
+    let d10 = task();
+    d10.def();
+    addTask(9, d10);
   };
   return { getTask, removeTask, addTask, getName, setName, def, getLength };
 }
@@ -203,6 +235,7 @@ function task() {
 function step() {
   let done = false;
   let text = "Default step";
+  console.log("yo");
 
   const getDone = () => {
     return done;

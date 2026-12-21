@@ -25,6 +25,7 @@
     <div id="miniListContainer">
       <div id="miniList">
         <div id="miniListTitle">Tasks:</div>
+
         <button type="button" class="task">Task 1</button>
         <button type="button" class="task">Task 2</button>
         <button type="button" class="task">Task 3</button>
@@ -33,79 +34,36 @@
     <div id="realListContainer">
       <div id="realList">
         <div id="RealListTitle">Details:</div>
-        <div class="realTask">
-          <input
-            type="checkbox"
-            class="taskHeaderCheck"
-            name="task1"
-            value="no"
-          />
-          <span class="taskHeaderName">Def</span>
+        <div class="taskContainer">
+          <input type="checkbox" class="taskCheck" name="task1" value="no" />
+          <span class="taskTitle">Def</span>
 
-          <div class="taskSpec">
+          <div class="taskDetails">
             <div class="taskDesc">
               This is desc for the task 1 Yep here here
             </div>
-            <div class="taskStep">
+
+            // step 1
+            <div class="step">
               <input
                 type="checkbox"
-                class="taskStepCheck"
+                class="stepCheck"
                 name="step1-1"
                 value="no"
               />
-              <span class="taskStepName">Step 1, do the dishe</span>
+              <span class="stepTitle">Step 1, do the dishe</span>
             </div>
-            <div class="taskStep">
+
+            // step 2
+            <div class="step">
               <input
                 type="checkbox"
-                class="taskStep"
+                class="stepCheck"
                 id="step1-2"
                 name="step1-2"
                 value="no"
               />
-              <span class="taskStepName" contenteditable="true"
-                >Step 1, do the dishe</span
-              >
-            </div>
-          </div>
-        </div>
-
-        <div class="realTask">
-          <input
-            type="checkbox"
-            class="taskHeaderCheck"
-            id="task2"
-            name="task2"
-            value="no"
-          />
-          <span class="taskHeaderName" contenteditable="true">Task 2</span>
-          <div class="taskSpec">
-            <div class="taskDesc">
-              This is desc for the task 2 Yep here here
-            </div>
-            <div class="taskStep">
-              <input
-                type="checkbox"
-                class="taskStepCheck"
-                id="step2-1"
-                name="step2-1"
-                value="no"
-              />
-              <span class="taskStepName" contenteditable="true"
-                >Step 1, do the dishe</span
-              >
-            </div>
-            <div class="taskStep">
-              <input
-                type="checkbox"
-                class="taskStep"
-                id="step2-2"
-                name="step2-2"
-                value="no"
-              />
-              <span class="taskStepName" contenteditable="true"
-                >Step 2, do the dishe</span
-              >
+              <span class="stepTitle">Step 1, do the dishe</span>
             </div>
           </div>
         </div>
