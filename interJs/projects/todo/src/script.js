@@ -1,8 +1,11 @@
 import "./styles.css";
 import { preset, list, tab, task, step } from "./list.js";
+const headerButtons = document.querySelector("#headerButtons");
 const tabList = document.querySelector("#tabs");
 const miniList = document.querySelector("#miniList");
 const realList = document.querySelector("#realList");
+let currentTab;
+let editable = false;
 
 /* HOW IT WORKS
 Preset: predefined lists the user makes
@@ -54,7 +57,7 @@ function displayList(list) {
 
 function displayTab(list, num) {
   // this is current tab
-  let currentTab = list.getTab(num);
+  currentTab = list.getTab(num);
 
   // we need to:
   // cycle through the tasks of the current tab, and for each task:
@@ -100,6 +103,7 @@ function displayTab(list, num) {
     const taskTitle = document.createElement("span");
     taskTitle.classList.add("taskTitle");
     taskTitle.textContent = currentTask.getName();
+    taskTitle.contentEditable = "false";
     taskContainer.appendChild(taskTitle);
 
     // looping through the steps in this task
@@ -109,6 +113,7 @@ function displayTab(list, num) {
     // making the details div (contains all the steps)
     // then adding the desc, which at at the start of the details div
     const taskDetails = document.createElement("div");
+    taskDetails.contentEditable = "false";
     taskDetails.classList.add("taskDetails");
 
     const taskDesc = document.createElement("div");
@@ -138,6 +143,7 @@ function displayTab(list, num) {
       const stepTitle = document.createElement("span");
       stepTitle.classList.add("stepTitle");
       stepTitle.textContent = currentStep.getText();
+      stepTitle.contentEditable = "false";
       step.appendChild(stepTitle);
 
       // adding the entire step into the task details
@@ -154,3 +160,44 @@ function displayTab(list, num) {
   realList.appendChild(allTasks);
   miniList.appendChild(allTasksMini);
 }
+
+// event listeners for the header buttons
+headerButtons.addEventListener("click", (e) => {
+  // the edit toggle button
+  if (e.target.id === "edit") {
+    editable = !editable;
+    // cycling through everything that can be edited and making them what edit mode we want
+    let taskTitleList = document.querySelectorAll(".taskTitle");
+    let taskDescList = document.querySelectorAll(".taskDesc");
+    let stepTitleList = document.querySelectorAll(".stepTitle");
+    taskTitleList.forEach((item) => {
+      item.contentEditable = editable;
+    });
+    taskDescList.forEach((item) => {
+      item.contentEditable = editable;
+    });
+    stepTitleList.forEach((item) => {
+      item.contentEditable = editable;
+    });
+
+    // toggling the edit color if its black
+    if (editable) {
+      e.target.style.color = "blue";
+    } else {
+      e.target.style.color = "black";
+    }
+  }
+});
+
+// makes the enter key input stop focusing the current text in edit mode
+document.addEventListener("keydown", (e) => {
+  // making shift + enter able to make a new line
+  if (e.shiftKey && e.key === "Enter") {
+    return;
+  }
+  // enter alone will blur the selected text
+  if (e.key === "Enter" && editable) {
+    e.preventDefault();
+    document.activeElement.blur();
+  }
+});

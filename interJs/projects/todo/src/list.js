@@ -235,7 +235,6 @@ function task() {
 function step() {
   let done = false;
   let text = "Default step";
-  console.log("yo");
 
   const getDone = () => {
     return done;
