@@ -1,0 +1,31 @@
+Features:
+
+Done:
+
+Text is editable
+Saving works between tabs
+Mini list works as intended
+
+
+Need to be done:
+
+Structure is editable (tabs, tasks, details)
+  Need to be able to add, switch, remove tabs, tasks and details
+  order between mini and real list should be consistent
+  ids need to change as well
+  undo keybind/button too maybe
+Preset screen
+  Making a preset
+  Saving a preset
+  Using a preset
+Home button returns to Home
+Local saving
+Check box css
+Making sure having no desc on a task doesnt mess everything up
+
+
+Optional features (not sure how these will be exactly implemented, need more thought):
+
+A % done type of thing
+Font size changer
+Priority levels?
