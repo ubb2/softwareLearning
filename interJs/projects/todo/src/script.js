@@ -88,6 +88,7 @@ function displayTab(list, num) {
     buttonTask.textContent = currentTask.getName();
     buttonTask.type = "button";
     buttonTask.classList.add("task");
+    buttonTask.id = i;
     allTasksMini.appendChild(buttonTask);
 
     // now adding current task to real list
@@ -209,21 +210,32 @@ function save() {
   let taskDescList = document.querySelectorAll(".taskDesc");
   let stepTitleList = document.querySelectorAll(".stepTitle");
 
-  // we need to loop through all the editables in the currentTab
-  // and use the dom to update the objects itself
-
   // the currentTab has an array of tasks,
   // each task has a title, desc, and an array of steps
+
+  // looping through all the task titles on the dom
+  // and adding them into the object
   taskTitleList.forEach((taskTitle) => {
     let index = taskTitle.id;
-    currentTab.getTask(index).setName(taskTitle.textContent);
+    if (taskTitle.textContent !== currentTab.getTask(index).getName()) {
+      miniList.querySelector(".allTasks").children[index].textContent =
+        taskTitle.textContent;
+      currentTab.getTask(index).setName(taskTitle.textContent);
+    }
   });
 
+  // looping through all the task desc on the dom
+  // and adding them into the object
   taskDescList.forEach((taskDesc) => {
     let index = taskDesc.id;
     currentTab.getTask(index).setDesc(taskDesc.textContent);
   });
 
+  // looping through all the steps on the dom
+  // and adding them into the object
+  // steps are defined by the index of the task they are part of
+  // and the index itself of the step
+  // for example the 3rd step of the 4th task in the tab would be 4-3
   stepTitleList.forEach((stepTitle) => {
     let index = stepTitle.id;
     let taskIndex = Number(index[0]);
@@ -254,9 +266,25 @@ tabList.addEventListener("click", (e) => {
     displayTab(bigBoy.getList(0), e.target.id);
 
     // color changing
-    for (const tabButton of tabList.childNodes) {
+    for (const tabButton of tabList.children) {
       tabButton.style.backgroundColor = "tan";
     }
     e.target.style.backgroundColor = "antiquewhite";
+  }
+});
+
+// event listener for the mini tab
+miniList.addEventListener("click", (e) => {
+  if (e.target.classList.contains("task")) {
+    let taskTitleList = document.querySelectorAll(".taskTitle");
+    taskTitleList.forEach((taskTitle) => {
+      if (taskTitle.id == e.target.id) {
+        taskTitle.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+          container: "nearest",
+        });
+      }
+    });
   }
 });

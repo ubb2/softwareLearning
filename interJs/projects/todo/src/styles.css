@@ -26,7 +26,7 @@ button {
 
 /* formatting the global grid */
 body {
-  min-height: 100vh;
+  min-height: 100%;
   overflow: hidden;
   display: grid;
   grid-template-columns: 200px 1fr;
@@ -150,6 +150,8 @@ body {
   margin-left: 20px;
 
   width: fit-content;
+  max-width: 139px;
+  white-space: nowrap;
 }
 
 /* making some sort of indicator that the task buttons are interactive  */
