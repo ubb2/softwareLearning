@@ -81,7 +81,12 @@ function list() {
     name = "Default List";
     let d = tab();
     d.def();
+    let d1 = tab();
+    d1.def1();
+    d1.setName("tab 2");
+
     addTab(0, d);
+    addTab(1, d1);
   };
   return { getTab, removeTab, addTab, getName, setName, def, getLength };
 }
@@ -157,7 +162,24 @@ function tab() {
     d10.def();
     addTask(9, d10);
   };
-  return { getTask, removeTask, addTask, getName, setName, def, getLength };
+
+  const def1 = () => {
+    taskArray = [];
+    name = "Default Tab";
+    let d = task();
+    d.def();
+    addTask(0, d);
+  };
+  return {
+    getTask,
+    removeTask,
+    addTask,
+    getName,
+    setName,
+    def,
+    getLength,
+    def1,
+  };
 }
 
 // factory function for a task

@@ -16,7 +16,6 @@ each task has a desc and steps (optional, like gas maybe shouldnt have these)
 
 const bigBoy = preset();
 bigBoy.def();
-bigBoy.setName("Home");
 displayList(bigBoy.getList(0));
 
 function displayList(list) {
@@ -24,6 +23,33 @@ function displayList(list) {
   // add back the titles
   tabList.replaceChildren();
 
+  // the list of tabs
+  let tabNum = list.getLength();
+
+  // adding the tabs to the tab list
+  for (let i = 0; i < tabNum; i++) {
+    // current tab
+    let tabNow = list.getTab(i);
+
+    // adding current tab to the tab list right below the header
+    const buttonTab = document.createElement("button");
+    buttonTab.textContent = tabNow.getName();
+    buttonTab.type = "button";
+    buttonTab.classList.add("tab");
+    buttonTab.id = i;
+
+    if (i == 0) {
+      buttonTab.style.backgroundColor = "antiquewhite";
+    }
+    tabList.appendChild(buttonTab);
+
+    // ----- close this loop off and then call display tab on index 0
+  }
+  displayTab(list, 0);
+}
+
+function displayTab(list, num) {
+  // resetting contents
   const miniTitle = document.createElement("div");
   miniTitle.id = "miniListTitle";
   miniTitle.textContent = "Tasks:";
@@ -35,27 +61,6 @@ function displayList(list) {
   miniList.replaceChildren(miniTitle);
   realList.replaceChildren(realTitle);
 
-  // the list of tabs
-  let tabNum = list.getLength();
-
-  // adding the tabs to the tab list
-  for (let i = 0; i < tabNum; i++) {
-    // current tab
-    let currentTab = list.getTab(i);
-
-    // adding current tab to the tab list right below the header
-    const buttonTab = document.createElement("button");
-    buttonTab.textContent = currentTab.getName();
-    buttonTab.type = "button";
-    buttonTab.classList.add("tab");
-    tabList.appendChild(buttonTab);
-
-    // ----- close this loop off and then call display tab on index 0
-  }
-  displayTab(list, 0);
-}
-
-function displayTab(list, num) {
   // this is current tab
   currentTab = list.getTab(num);
 
@@ -72,6 +77,7 @@ function displayTab(list, num) {
   allTasks.classList.add("allTasks");
   const allTasksMini = document.createElement("div");
   allTasksMini.classList.add("allTasks");
+  let stepCounter = 0;
 
   for (let i = 0; i < taskNum; i++) {
     // this is current task
@@ -104,6 +110,7 @@ function displayTab(list, num) {
     taskTitle.classList.add("taskTitle");
     taskTitle.textContent = currentTask.getName();
     taskTitle.contentEditable = "false";
+    taskTitle.id = i;
     taskContainer.appendChild(taskTitle);
 
     // looping through the steps in this task
@@ -113,19 +120,20 @@ function displayTab(list, num) {
     // making the details div (contains all the steps)
     // then adding the desc, which at at the start of the details div
     const taskDetails = document.createElement("div");
-    taskDetails.contentEditable = "false";
     taskDetails.classList.add("taskDetails");
 
     const taskDesc = document.createElement("div");
     taskDesc.classList.add("taskDesc");
     taskDesc.textContent = currentTask.getDesc();
+    taskDesc.contentEditable = "false";
+    taskDesc.id = i;
     taskDetails.appendChild(taskDesc);
 
     // looping through all the steps
     let stepNum = currentTask.getLength();
-    for (let i = 0; i < stepNum; i++) {
+    for (let j = 0; j < stepNum; j++) {
       // getting the current step
-      const currentStep = currentTask.getStep(i);
+      const currentStep = currentTask.getStep(j);
 
       // step is the container div for the step
       const step = document.createElement("div");
@@ -144,10 +152,13 @@ function displayTab(list, num) {
       stepTitle.classList.add("stepTitle");
       stepTitle.textContent = currentStep.getText();
       stepTitle.contentEditable = "false";
+      stepTitle.id = i + "-" + j; // a-b, where a is the task, and b is the step
       step.appendChild(stepTitle);
 
       // adding the entire step into the task details
       taskDetails.appendChild(step);
+
+      stepCounter++;
     }
     // adding the taskDetails into the task container
     taskContainer.appendChild(taskDetails);
@@ -183,11 +194,46 @@ headerButtons.addEventListener("click", (e) => {
     // toggling the edit color if its black
     if (editable) {
       e.target.style.color = "blue";
+      e.target.textContent = "SAVE";
     } else {
       e.target.style.color = "black";
+      e.target.textContent = "EDIT";
+      save();
     }
   }
 });
+
+// saves all the edits to the currentTab var
+function save() {
+  let taskTitleList = document.querySelectorAll(".taskTitle");
+  let taskDescList = document.querySelectorAll(".taskDesc");
+  let stepTitleList = document.querySelectorAll(".stepTitle");
+
+  // we need to loop through all the editables in the currentTab
+  // and use the dom to update the objects itself
+
+  // the currentTab has an array of tasks,
+  // each task has a title, desc, and an array of steps
+  taskTitleList.forEach((taskTitle) => {
+    let index = taskTitle.id;
+    currentTab.getTask(index).setName(taskTitle.textContent);
+  });
+
+  taskDescList.forEach((taskDesc) => {
+    let index = taskDesc.id;
+    currentTab.getTask(index).setDesc(taskDesc.textContent);
+  });
+
+  stepTitleList.forEach((stepTitle) => {
+    let index = stepTitle.id;
+    let taskIndex = Number(index[0]);
+    let stepIndex = Number(index.at(-1));
+    currentTab
+      .getTask(taskIndex)
+      .getStep(stepIndex)
+      .setText(stepTitle.textContent);
+  });
+}
 
 // makes the enter key input stop focusing the current text in edit mode
 document.addEventListener("keydown", (e) => {
@@ -199,5 +245,18 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && editable) {
     e.preventDefault();
     document.activeElement.blur();
+  }
+});
+
+// event listener for the tab changing
+tabList.addEventListener("click", (e) => {
+  if (e.target.classList.contains("tab")) {
+    displayTab(bigBoy.getList(0), e.target.id);
+
+    // color changing
+    for (const tabButton of tabList.childNodes) {
+      tabButton.style.backgroundColor = "tan";
+    }
+    e.target.style.backgroundColor = "antiquewhite";
   }
 });
