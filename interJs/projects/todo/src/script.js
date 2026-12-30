@@ -263,7 +263,27 @@ document.addEventListener("keydown", (e) => {
 // event listener for the tab changing
 tabList.addEventListener("click", (e) => {
   if (e.target.classList.contains("tab")) {
+    // if in edit mode when we switch tabs
+    // we want to save the edits and then make the new tab also in edit mode
+    if (editable) {
+      save();
+    }
+
     displayTab(bigBoy.getList(0), e.target.id);
+
+    // making everything editable
+    let taskTitleList = document.querySelectorAll(".taskTitle");
+    let taskDescList = document.querySelectorAll(".taskDesc");
+    let stepTitleList = document.querySelectorAll(".stepTitle");
+    taskTitleList.forEach((item) => {
+      item.contentEditable = editable;
+    });
+    taskDescList.forEach((item) => {
+      item.contentEditable = editable;
+    });
+    stepTitleList.forEach((item) => {
+      item.contentEditable = editable;
+    });
 
     // color changing
     for (const tabButton of tabList.children) {
