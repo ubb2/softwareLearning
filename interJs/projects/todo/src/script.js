@@ -1,5 +1,5 @@
 import "./styles.css";
-import { preset, list, tab, task, step } from "./list.js";
+import { user, preset, tab, task, step } from "./list.js";
 const headerButtons = document.querySelector("#headerButtons");
 const tabList = document.querySelector("#tabs");
 const miniList = document.querySelector("#miniList");
@@ -8,47 +8,53 @@ let currentTab;
 let editable = false;
 
 /* HOW IT WORKS
-Preset: predefined lists the user makes
-each list has tabs (like "chores", "work", "workouts", etc), all user made
+User: contains predefined presets the user makes
+each preset has tabs (like "chores", "work", "workouts", etc), all user made
 each tab has tasks (like in the chores tab, "gas", "cleaning home", etc)
 each task has a desc and steps (optional, like gas maybe shouldnt have these)
 */
 
-const bigBoy = preset();
+const bigBoy = user();
 bigBoy.def();
-displayList(bigBoy.getList(0));
+displayPreset(bigBoy.getPreset(0));
 
-function displayList(list) {
+function displayPreset(preset) {
   // empty the current html nodes
   // add back the titles
   tabList.replaceChildren();
 
   // the list of tabs
-  let tabNum = list.getLength();
+  let tabNum = preset.getLength();
 
   // adding the tabs to the tab list
   for (let i = 0; i < tabNum; i++) {
     // current tab
-    let tabNow = list.getTab(i);
+    let tabNow = preset.getTab(i);
 
     // adding current tab to the tab list right below the header
     const buttonTab = document.createElement("button");
-    buttonTab.textContent = tabNow.getName();
+    const buttonTabText = document.createElement("span");
+    buttonTabText.textContent = tabNow.getName();
+    buttonTabText.classList.add("tabText");
     buttonTab.type = "button";
     buttonTab.classList.add("tab");
     buttonTab.id = i;
+    buttonTab.contentEditable = "false";
 
     if (i == 0) {
       buttonTab.style.backgroundColor = "antiquewhite";
+      buttonTab.classList.add("selectedTab");
+      buttonTabText.classList.add("selectedTabText");
     }
+    buttonTab.appendChild(buttonTabText);
     tabList.appendChild(buttonTab);
 
     // ----- close this loop off and then call display tab on index 0
   }
-  displayTab(list, 0);
+  displayTab(preset, 0);
 }
 
-function displayTab(list, num) {
+function displayTab(preset, num) {
   // resetting contents
   const miniTitle = document.createElement("div");
   miniTitle.id = "miniListTitle";
@@ -62,7 +68,7 @@ function displayTab(list, num) {
   realList.replaceChildren(realTitle);
 
   // this is current tab
-  currentTab = list.getTab(num);
+  currentTab = preset.getTab(num);
 
   // we need to:
   // cycle through the tasks of the current tab, and for each task:
@@ -173,37 +179,6 @@ function displayTab(list, num) {
   miniList.appendChild(allTasksMini);
 }
 
-// event listeners for the header buttons
-headerButtons.addEventListener("click", (e) => {
-  // the edit toggle button
-  if (e.target.id === "edit") {
-    editable = !editable;
-    // cycling through everything that can be edited and making them what edit mode we want
-    let taskTitleList = document.querySelectorAll(".taskTitle");
-    let taskDescList = document.querySelectorAll(".taskDesc");
-    let stepTitleList = document.querySelectorAll(".stepTitle");
-    taskTitleList.forEach((item) => {
-      item.contentEditable = editable;
-    });
-    taskDescList.forEach((item) => {
-      item.contentEditable = editable;
-    });
-    stepTitleList.forEach((item) => {
-      item.contentEditable = editable;
-    });
-
-    // toggling the edit color if its black
-    if (editable) {
-      e.target.style.color = "blue";
-      e.target.textContent = "SAVE";
-    } else {
-      e.target.style.color = "black";
-      e.target.textContent = "EDIT";
-      save();
-    }
-  }
-});
-
 // saves all the edits to the currentTab var
 function save() {
   let taskTitleList = document.querySelectorAll(".taskTitle");
@@ -245,6 +220,9 @@ function save() {
       .getStep(stepIndex)
       .setText(stepTitle.textContent);
   });
+
+  // saving the current task name
+  currentTab.setName(document.querySelector(".selectedTabText").textContent);
 }
 
 // makes the enter key input stop focusing the current text in edit mode
@@ -260,18 +238,11 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// event listener for the tab changing
-tabList.addEventListener("click", (e) => {
-  if (e.target.classList.contains("tab")) {
-    // if in edit mode when we switch tabs
-    // we want to save the edits and then make the new tab also in edit mode
-    if (editable) {
-      save();
-    }
-
-    displayTab(bigBoy.getList(0), e.target.id);
-
-    // making everything editable
+document.addEventListener("click", (e) => {
+  if (e.target.id === "edit") {
+    // toggle edit button
+    editable = !editable;
+    // cycling through everything that can be edited and making them what edit mode we want
     let taskTitleList = document.querySelectorAll(".taskTitle");
     let taskDescList = document.querySelectorAll(".taskDesc");
     let stepTitleList = document.querySelectorAll(".stepTitle");
@@ -285,17 +256,89 @@ tabList.addEventListener("click", (e) => {
       item.contentEditable = editable;
     });
 
-    // color changing
+    // making only the current tab name editable
+    let selectedTabDom = document.querySelector(".selectedTab");
+    selectedTabDom.contentEditable = editable;
+    let insideSpan = selectedTabDom.firstElementChild;
+    if (editable) {
+      insideSpan.style.cursor = "text";
+    } else {
+      insideSpan.style.cursor = "default";
+    }
+
+    // toggling the edit color if its black
+    if (editable) {
+      e.target.style.color = "blue";
+      e.target.textContent = "SAVE";
+    } else {
+      e.target.style.color = "black";
+      e.target.textContent = "EDIT";
+      save();
+    }
+  } else if (
+    e.target.classList.contains("tab") ||
+    e.target.classList.contains("tabText")
+  ) {
+    // tab change button
+
+    // making the target var be the button element
+    // when u click either the button or the span text
+    let target;
+    if (e.target.classList.contains("tabText")) {
+      target = e.target.parentElement;
+    } else {
+      target = e.target;
+    }
+
+    // if in edit mode when we switch tabs
+    // we want to save the edits and then make the new tab also in edit mode
+    if (editable) {
+      save();
+    }
+
+    // removing the current tab classes from the old tab button elements
+    let selectedTabDom = document.querySelector(".selectedTab");
+    let insideSpan = selectedTabDom.firstElementChild;
+    selectedTabDom.classList.remove("selectedTab");
+    insideSpan.classList.remove("selectedTabText");
+    insideSpan.style.cursor = "pointer";
+
+    displayTab(bigBoy.getPreset(0), target.id);
+
+    // making everything editable if we are in edit mode
+    if (editable) {
+      let taskTitleList = document.querySelectorAll(".taskTitle");
+      let taskDescList = document.querySelectorAll(".taskDesc");
+      let stepTitleList = document.querySelectorAll(".stepTitle");
+      taskTitleList.forEach((item) => {
+        item.contentEditable = editable;
+      });
+      taskDescList.forEach((item) => {
+        item.contentEditable = editable;
+      });
+      stepTitleList.forEach((item) => {
+        item.contentEditable = editable;
+      });
+    }
+
+    // color changing the tab buttons
     for (const tabButton of tabList.children) {
       tabButton.style.backgroundColor = "tan";
     }
-    e.target.style.backgroundColor = "antiquewhite";
-  }
-});
+    target.style.backgroundColor = "antiquewhite";
 
-// event listener for the mini tab
-miniList.addEventListener("click", (e) => {
-  if (e.target.classList.contains("task")) {
+    // adding the current tab classes to the new tab button elements
+    target.classList.add("selectedTab");
+    insideSpan = target.firstElementChild;
+    insideSpan.classList.add("selectedTabText");
+    target.contentEditable = editable;
+    if (editable) {
+      insideSpan.style.cursor = "text";
+    } else {
+      insideSpan.style.cursor = "default";
+    }
+  } else if (e.target.classList.contains("task")) {
+    // clicking the mini list directs the real list
     let taskTitleList = document.querySelectorAll(".taskTitle");
     taskTitleList.forEach((taskTitle) => {
       if (taskTitle.id == e.target.id) {

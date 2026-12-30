@@ -1,32 +1,32 @@
 /* 
 OBJECT FORMAT
 
-PRESET -> LIST -> TAB -> TASK -> STEPS/DESC
-preset will always have the "home" list (what the home button takes u to like)
+USER -> PRESET -> TAB -> TASK -> STEPS/DESC
+USER will always have the "home" preset (what the home button takes u to like)
 
 
 */
 
-export { preset, list, tab, task, step };
+export { user, preset, tab, task, step };
 
-function preset() {
-  let listArray = [];
-  let name = "Default Preset";
+function user() {
+  let presetArray = [];
+  let name = "Default User";
 
-  const getList = (i) => {
-    return listArray[i];
+  const getPreset = (i) => {
+    return presetArray[i];
   };
 
   const getLength = () => {
-    return listArray.length;
+    return presetArray.length;
   };
 
-  const removeList = (i) => {
-    listArray.splice(i, 1);
+  const removePreset = (i) => {
+    presetArray.splice(i, 1);
   };
 
-  const addList = (i, newList) => {
-    listArray.splice(i, 0, newList);
+  const addPreset = (i, newPreset) => {
+    presetArray.splice(i, 0, newPreset);
   };
 
   const getName = () => {
@@ -39,18 +39,26 @@ function preset() {
 
   const def = () => {
     setName("Default Preset");
-    listArray = [];
-    let d = list();
+    presetArray = [];
+    let d = preset();
     d.def();
-    addList(0, d);
+    addPreset(0, d);
   };
 
-  return { getList, removeList, addList, getName, setName, def, getLength };
+  return {
+    getPreset,
+    removePreset,
+    addPreset,
+    getName,
+    setName,
+    def,
+    getLength,
+  };
 }
-// factory function for the entire list
-function list() {
+// factory function for the entire preset
+function preset() {
   let tabArray = [];
-  let name = "Default List";
+  let name = "Default Preset";
 
   const getTab = (i) => {
     return tabArray[i];
@@ -78,7 +86,7 @@ function list() {
 
   const def = () => {
     tabArray = [];
-    name = "Default List";
+    name = "Default Preset";
     let d = tab();
     d.def();
     let d1 = tab();
