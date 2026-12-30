@@ -1,6 +1,5 @@
 import "./styles.css";
 import { user, preset, tab, task, step } from "./list.js";
-const headerButtons = document.querySelector("#headerButtons");
 const tabList = document.querySelector("#tabs");
 const miniList = document.querySelector("#miniList");
 const realList = document.querySelector("#realList");
@@ -323,7 +322,7 @@ document.addEventListener("click", (e) => {
 
     // color changing the tab buttons
     for (const tabButton of tabList.children) {
-      tabButton.style.backgroundColor = "tan";
+      tabButton.style.backgroundColor = "rgb(233, 208, 174)";
     }
     target.style.backgroundColor = "antiquewhite";
 
