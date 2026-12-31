@@ -22,20 +22,30 @@ function displayPreset(preset) {
 
     // adding current tab to the tab list right below the header
     const buttonTab = document.createElement("button");
-    const buttonTabText = document.createElement("span");
-    buttonTabText.textContent = tabNow.getName();
-    buttonTabText.classList.add("tabText");
     buttonTab.type = "button";
     buttonTab.classList.add("tab");
     buttonTab.id = i;
-    buttonTab.contentEditable = "false";
+
+    // the tab name/title (in a span)
+    const buttonTabText = document.createElement("span");
+    buttonTabText.textContent = tabNow.getName();
+    buttonTabText.classList.add("tabText");
+    buttonTabText.contentEditable = "false";
+    buttonTab.appendChild(buttonTabText);
+
+    // the delete button (starts off invisible)
+    const deleteTabButton = document.createElement("button");
+    buttonTab.type = "button";
+    deleteTabButton.textContent = "x";
+    deleteTabButton.classList.add("deleteTabButton");
+    buttonTab.appendChild(deleteTabButton);
 
     if (i == 0) {
       buttonTab.style.backgroundColor = "antiquewhite";
       buttonTab.classList.add("selectedTab");
       buttonTabText.classList.add("selectedTabText");
     }
-    buttonTab.appendChild(buttonTabText);
+
     tabList.appendChild(buttonTab);
 
     // ----- close this loop off and then call display tab on index 0

@@ -108,6 +108,7 @@ body {
   background-color: rgb(233, 208, 174);
   border-right: 2px solid grey;
   border-top: 2px solid grey;
+  position: relative;
 }
 
 .selectedTab {
@@ -116,6 +117,18 @@ body {
 
 .selectedTabText {
   cursor: default;
+}
+
+.deleteTabButton {
+  background-color: red;
+
+  width: 15px;
+  height: 15px;
+  font-size: 15px;
+  font-family: "Courier New", Courier, monospace;
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
 /* just a container for mini list */

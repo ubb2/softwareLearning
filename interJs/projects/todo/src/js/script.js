@@ -55,8 +55,9 @@ document.addEventListener("click", (e) => {
 
     // making only the current tab name editable
     let selectedTabDom = document.querySelector(".selectedTab");
-    selectedTabDom.contentEditable = bigBoy.getEditable();
+
     let insideSpan = selectedTabDom.firstElementChild;
+    insideSpan.contentEditable = bigBoy.getEditable();
     if (bigBoy.getEditable()) {
       insideSpan.style.cursor = "text";
     } else {
@@ -74,22 +75,28 @@ document.addEventListener("click", (e) => {
     }
   } else if (
     e.target.classList.contains("tab") ||
-    e.target.classList.contains("tabText")
+    e.target.classList.contains("tabText") ||
+    (e.target.classList.contains("deleteTabButton") && !bigBoy.getEditable())
   ) {
     // tab change button
 
     // making the target var be the button element
     // when u click either the button or the span text
     let target;
-    if (e.target.classList.contains("tabText")) {
+    if (
+      e.target.classList.contains("tabText") ||
+      e.target.classList.contains("deleteTabButton")
+    ) {
       target = e.target.parentElement;
     } else {
       target = e.target;
     }
 
-    // if in edit mode when we switch tabs
-    // we want to save the edits and then make the new tab also in edit mode
+    //
+
     if (bigBoy.getEditable()) {
+      // if in edit mode when we switch tabs
+      // we want to save the edits and then make the new tab also in edit mode
       save(bigBoy.getCurrentPreset());
     }
 
@@ -128,7 +135,7 @@ document.addEventListener("click", (e) => {
     target.classList.add("selectedTab");
     insideSpan = target.firstElementChild;
     insideSpan.classList.add("selectedTabText");
-    target.contentEditable = bigBoy.getEditable();
+    insideSpan.contentEditable = bigBoy.getEditable();
     if (bigBoy.getEditable()) {
       insideSpan.style.cursor = "text";
     } else {
@@ -146,5 +153,10 @@ document.addEventListener("click", (e) => {
         });
       }
     });
+  } else if (
+    e.target.classList.contains("deleteTabButton") &&
+    bigBoy.getEditable()
+  ) {
+    console.log("delete this tab");
   }
 });
