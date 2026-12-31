@@ -31,10 +31,17 @@ A % done type of thing
 Font size changer
 Priority levels?
 
+Have a class called "edited" where only if text is edited does that mean
+that the text contents of that element needs to be saved
+add the edited class if the div is contentedited in anyway
+then after that specific element is saved, remove the edited class
+
 ------------------------------------------------------------
 Specific feature worked on rn:
 Able to add/remove tabs in the tab bar:
 Having the remove tab button be an absolute positioned button top right of the tab button
 Having the add tab button be plus button on the right of all the tabs
 Maybe cap the number of tabs (also have to cap the size of the tab buttons)
+  No cap, making the tab bar scrollable
+  Going to put a cap on the tab button size though
 Reorder the tab buttons by dragging (not doing this if its hella complex lol)

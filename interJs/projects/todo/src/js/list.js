@@ -1,5 +1,5 @@
 /* 
-OBJECT FORMAT
+OBJECT FORMAT file
 
 USER -> PRESET -> TAB -> TASK -> STEPS/DESC
 USER will always have the "home" preset (what the home button takes u to like)
@@ -12,9 +12,28 @@ export { user, preset, tab, task, step };
 function user() {
   let presetArray = [];
   let name = "Default User";
+  let editable = false;
+  let currentPreset;
+
+  const getCurrentPreset = () => {
+    return currentPreset;
+  };
+
+  const setCurrentPreset = (x) => {
+    currentPreset = x;
+  };
 
   const getPreset = (i) => {
     return presetArray[i];
+  };
+
+  const getEditable = () => {
+    return editable;
+  };
+
+  const changeEditable = () => {
+    editable = !editable;
+    return editable;
   };
 
   const getLength = () => {
@@ -53,12 +72,17 @@ function user() {
     setName,
     def,
     getLength,
+    getEditable,
+    changeEditable,
+    getCurrentPreset,
+    setCurrentPreset,
   };
 }
 // factory function for the entire preset
 function preset() {
   let tabArray = [];
   let name = "Default Preset";
+  let currentTab;
 
   const getTab = (i) => {
     return tabArray[i];
@@ -84,6 +108,14 @@ function preset() {
     name = x;
   };
 
+  const getCurrentTab = () => {
+    return currentTab;
+  };
+
+  const setCurrentTab = (x) => {
+    currentTab = x;
+  };
+
   const def = () => {
     tabArray = [];
     name = "Default Preset";
@@ -96,7 +128,17 @@ function preset() {
     addTab(0, d);
     addTab(1, d1);
   };
-  return { getTab, removeTab, addTab, getName, setName, def, getLength };
+  return {
+    getTab,
+    removeTab,
+    addTab,
+    getName,
+    setName,
+    def,
+    getLength,
+    getCurrentTab,
+    setCurrentTab,
+  };
 }
 
 // factory function for a tab
