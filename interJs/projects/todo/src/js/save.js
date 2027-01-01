@@ -4,7 +4,6 @@
 import { tabList, miniList, realList } from "./script.js";
 export { save };
 
-// saves all the edits to the currentTab var
 // needs to save:
 // text contents of each task title, desc, and steps of each title
 // as well as the tab titles
@@ -17,11 +16,13 @@ function save(preset) {
   // and adding them into the object
   taskTitleList.forEach((taskTitle) => {
     let index = taskTitle.id;
+    console.log(preset.getCurrentTab());
     if (
       taskTitle.textContent !== preset.getCurrentTab().getTask(index).getName()
     ) {
       miniList.querySelector(".allTasks").children[index].textContent =
         taskTitle.textContent;
+
       preset.getCurrentTab().getTask(index).setName(taskTitle.textContent);
     }
   });

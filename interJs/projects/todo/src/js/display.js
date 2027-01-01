@@ -3,11 +3,11 @@
 
 import { tabList, miniList, realList } from "./script.js";
 // tabList, miniList, realList are the dom contianer elements that contain
-export { displayPreset, displayTab };
+export { displayPreset, displayTab, displayTabButton };
 // displayPreset and displayTab does what they say
 // currentTab the tab object that is currently in use
 
-function displayPreset(preset) {
+function displayPreset(preset, editable) {
   // empty the current html nodes
   // add back the titles
   tabList.replaceChildren();
@@ -18,38 +18,22 @@ function displayPreset(preset) {
   // adding the tabs to the tab list
   for (let i = 0; i < tabNum; i++) {
     // current tab
-    let tabNow = preset.getTab(i);
 
-    // adding current tab to the tab list right below the header
-    const buttonTab = document.createElement("button");
-    buttonTab.type = "button";
-    buttonTab.classList.add("tab");
-    buttonTab.id = i;
-
-    // the tab name/title (in a span)
-    const buttonTabText = document.createElement("span");
-    buttonTabText.textContent = tabNow.getName();
-    buttonTabText.classList.add("tabText");
-    buttonTabText.contentEditable = "false";
-    buttonTab.appendChild(buttonTabText);
-
-    // the delete button (starts off invisible)
-    const deleteTabButton = document.createElement("button");
-    buttonTab.type = "button";
-    deleteTabButton.textContent = "x";
-    deleteTabButton.classList.add("deleteTabButton");
-    buttonTab.appendChild(deleteTabButton);
-
-    if (i == 0) {
-      buttonTab.style.backgroundColor = "antiquewhite";
-      buttonTab.classList.add("selectedTab");
-      buttonTabText.classList.add("selectedTabText");
-    }
-
-    tabList.appendChild(buttonTab);
+    displayTabButton(preset, i, tabList, editable);
 
     // ----- close this loop off and then call display tab on index 0
   }
+
+  // add the add new tab button (starts off invisible)
+  const addTabButton = document.createElement("button");
+  addTabButton.type = "button";
+  addTabButton.textContent = "+";
+  addTabButton.id = "addTabButton";
+  tabList.appendChild(addTabButton);
+  if (!editable) {
+    addTabButton.classList.add("hiddenEdits");
+  }
+
   displayTab(preset, 0);
 }
 
@@ -176,4 +160,38 @@ function displayTab(preset, num) {
   }
   realList.appendChild(allTasks);
   miniList.appendChild(allTasksMini);
+}
+
+function displayTabButton(preset, idNum, tabList, editable) {
+  let tabNow = preset.getTab(idNum);
+
+  // adding current tab to the tab list right below the header
+  const buttonTab = document.createElement("button");
+  buttonTab.type = "button";
+  buttonTab.classList.add("tab");
+
+  buttonTab.id = idNum;
+
+  // the tab name/title (in a span)
+  const buttonTabText = document.createElement("span");
+  buttonTabText.textContent = tabNow.getName();
+  buttonTabText.classList.add("tabText");
+  buttonTabText.contentEditable = "false";
+  buttonTab.appendChild(buttonTabText);
+
+  // the delete button (starts off invisible)
+  const deleteTabButton = document.createElement("button");
+  deleteTabButton.type = "button";
+  deleteTabButton.textContent = "x";
+  deleteTabButton.classList.add("deleteTabButton");
+  if (!editable) {
+    deleteTabButton.classList.add("hiddenEdits");
+  }
+  buttonTab.appendChild(deleteTabButton);
+
+  if (idNum == 0) {
+    buttonTab.classList.add("selectedTab");
+    buttonTabText.classList.add("selectedTabText");
+  }
+  tabList.appendChild(buttonTab);
 }

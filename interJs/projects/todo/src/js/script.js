@@ -1,7 +1,7 @@
 import "../css/styles.css";
 import { user, preset, tab, task, step } from "./list.js";
 // objects
-import { displayPreset, displayTab } from "./display.js";
+import { displayPreset, displayTab, displayTabButton } from "./display.js";
 // displayPreset and displayTab does what they say
 
 import { save } from "./save.js";
@@ -20,7 +20,7 @@ each task has a desc and steps (optional, like gas maybe shouldnt have these)
 const bigBoy = user();
 bigBoy.def();
 bigBoy.setCurrentPreset(bigBoy.getPreset(0));
-displayPreset(bigBoy.getCurrentPreset());
+displayPreset(bigBoy.getCurrentPreset(), bigBoy.getEditable());
 
 // makes the enter key input stop focusing the current text in edit mode
 document.addEventListener("keydown", (e) => {
@@ -72,6 +72,25 @@ document.addEventListener("click", (e) => {
       e.target.style.color = "black";
       e.target.textContent = "EDIT";
       save(bigBoy.getCurrentPreset());
+    }
+
+    // toggling button edits
+
+    // delete tab buttons
+    let deleteTabButtons = document.querySelectorAll(".deleteTabButton");
+    deleteTabButtons.forEach((item) => {
+      if (bigBoy.getEditable()) {
+        item.classList.remove("hiddenEdits");
+      } else {
+        item.classList.add("hiddenEdits");
+      }
+    });
+    // add tab button
+    let addTabButton = document.querySelector("#addTabButton");
+    if (bigBoy.getEditable()) {
+      addTabButton.classList.remove("hiddenEdits");
+    } else {
+      addTabButton.classList.add("hiddenEdits");
     }
   } else if (
     e.target.classList.contains("tab") ||
@@ -125,12 +144,6 @@ document.addEventListener("click", (e) => {
       });
     }
 
-    // color changing the tab buttons
-    for (const tabButton of tabList.children) {
-      tabButton.style.backgroundColor = "rgb(233, 208, 174)";
-    }
-    target.style.backgroundColor = "antiquewhite";
-
     // adding the current tab classes to the new tab button elements
     target.classList.add("selectedTab");
     insideSpan = target.firstElementChild;
@@ -157,6 +170,55 @@ document.addEventListener("click", (e) => {
     e.target.classList.contains("deleteTabButton") &&
     bigBoy.getEditable()
   ) {
-    console.log("delete this tab");
+    // delete tab button logic
+
+    // make it so you cant delete the last tab
+    if (bigBoy.getCurrentPreset().getLength() == 1) {
+      return;
+    }
+
+    // if the deleted is selected, this var is true
+    const deletedSelected =
+      e.target.parentElement.classList.contains("selectedTab");
+    console.log(deletedSelected);
+
+    const deleteTabNum = e.target.parentElement.id;
+    bigBoy.getCurrentPreset().removeTab(deleteTabNum);
+    tabList.removeChild(e.target.parentElement);
+
+    //adjusting the id numbers of the remaining tabs
+    let i = 0;
+    for (const tabButton of tabList.children) {
+      if (tabButton.classList.contains("tab")) {
+        if (deletedSelected && i == 0) {
+          // moving the selected tab html classes
+          tabButton.classList.add("selectedTab");
+          tabButton.querySelector(".tabText").classList.add("selectedTabText");
+          bigBoy.getCurrentPreset().setCurrentTab(0);
+        }
+        tabButton.id = i;
+        i++;
+      }
+    }
+  } else if (e.target.id === "addTabButton" && bigBoy.getEditable()) {
+    // adding a new tab
+
+    // adding a tab object to the preset
+    let tempTab = tab();
+    tempTab.def();
+    bigBoy
+      .getCurrentPreset()
+      .addTab(bigBoy.getCurrentPreset().getLength(), tempTab);
+
+    // adding said tab object to the dom
+    displayTabButton(
+      bigBoy.getCurrentPreset(),
+      bigBoy.getCurrentPreset().getLength() - 1,
+      tabList,
+      bigBoy.getEditable(),
+    );
+
+    // moving the add tab button to the end
+    tabList.appendChild(document.getElementById("addTabButton"));
   }
 });

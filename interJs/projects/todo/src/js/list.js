@@ -20,7 +20,11 @@ function user() {
   };
 
   const setCurrentPreset = (x) => {
-    currentPreset = x;
+    if (Number.isFinite(x)) {
+      currentPreset = presetArray[x];
+    } else {
+      currentPreset = x;
+    }
   };
 
   const getPreset = (i) => {
@@ -57,8 +61,7 @@ function user() {
   };
 
   const def = () => {
-    setName("Default Preset");
-    presetArray = [];
+    setName("Default User");
     let d = preset();
     d.def();
     addPreset(0, d);
@@ -113,7 +116,11 @@ function preset() {
   };
 
   const setCurrentTab = (x) => {
-    currentTab = x;
+    if (Number.isFinite(x)) {
+      currentTab = tabArray[x];
+    } else {
+      currentTab = x;
+    }
   };
 
   const def = () => {
@@ -123,10 +130,14 @@ function preset() {
     d.def();
     let d1 = tab();
     d1.def1();
-    d1.setName("tab 2");
+    let d2 = tab();
+    d2.def1();
+    let d3 = tab();
+    d3.def1();
 
     addTab(0, d);
     addTab(1, d1);
+    addTab(2, d2);
   };
   return {
     getTab,
@@ -172,7 +183,22 @@ function tab() {
 
   const def = () => {
     taskArray = [];
-    name = "Default Tab";
+    name = "Default Tab1";
+    let d = task();
+    d.def();
+    let d2 = task();
+    d2.def();
+    addTask(0, d);
+    addTask(1, d2);
+
+    let d3 = task();
+    d3.def();
+    addTask(2, d3);
+  };
+
+  const def1 = () => {
+    taskArray = [];
+    name = "Default Tab2";
     let d = task();
     d.def();
     let d2 = task();
@@ -187,39 +213,8 @@ function tab() {
     let d4 = task();
     d4.def();
     addTask(3, d4);
-
-    let d5 = task();
-    d5.def();
-    addTask(4, d5);
-
-    let d6 = task();
-    d6.def();
-    addTask(5, d6);
-
-    let d7 = task();
-    d7.def();
-    addTask(6, d7);
-
-    let d8 = task();
-    d8.def();
-    addTask(7, d8);
-
-    let d9 = task();
-    d9.def();
-    addTask(8, d9);
-
-    let d10 = task();
-    d10.def();
-    addTask(9, d10);
   };
 
-  const def1 = () => {
-    taskArray = [];
-    name = "Default Tab";
-    let d = task();
-    d.def();
-    addTask(0, d);
-  };
   return {
     getTask,
     removeTask,
