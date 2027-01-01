@@ -180,7 +180,6 @@ document.addEventListener("click", (e) => {
     // if the deleted is selected, this var is true
     const deletedSelected =
       e.target.parentElement.classList.contains("selectedTab");
-    console.log(deletedSelected);
 
     const deleteTabNum = e.target.parentElement.id;
     bigBoy.getCurrentPreset().removeTab(deleteTabNum);
@@ -195,6 +194,8 @@ document.addEventListener("click", (e) => {
           tabButton.classList.add("selectedTab");
           tabButton.querySelector(".tabText").classList.add("selectedTabText");
           bigBoy.getCurrentPreset().setCurrentTab(0);
+          // displaying the new current tab
+          displayTab(bigBoy.getCurrentPreset(), 0);
         }
         tabButton.id = i;
         i++;

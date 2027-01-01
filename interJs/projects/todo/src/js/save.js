@@ -16,7 +16,6 @@ function save(preset) {
   // and adding them into the object
   taskTitleList.forEach((taskTitle) => {
     let index = taskTitle.id;
-    console.log(preset.getCurrentTab());
     if (
       taskTitle.textContent !== preset.getCurrentTab().getTask(index).getName()
     ) {
