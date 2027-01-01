@@ -6,12 +6,13 @@ Done:
 Text is editable
 Saving works between tabs
 Mini list works as intended
+tab editing
 
 ------------------------------------------------------------
 Need to be done: 
 
-Structure is editable (tabs, tasks, details)
-  Need to be able to add, switch, remove tabs, tasks, details, steps
+Structure is editable (tasks, details, steps)
+  Need to be able to add, switch, remove tasks, details, steps
   order between mini and real list should be consistent
   ids need to change as well (numbering)
   undo keybind/button too maybe
@@ -23,6 +24,7 @@ Home button returns to Home
 Local saving
 Check box css
 Making sure having no desc on a task doesnt mess everything up
+long tab/task name logic
 
 ------------------------------------------------------------
 Optional features (not sure how these will be exactly implemented, need more thought):
@@ -37,11 +39,19 @@ add the edited class if the div is contentedited in anyway
 then after that specific element is saved, remove the edited class
 
 ------------------------------------------------------------
-Specific feature worked on rn:
-Able to add/remove tabs in the tab bar:
-Having the remove tab button be an absolute positioned button top right of the tab button
-Having the add tab button be plus button on the right of all the tabs
-Maybe cap the number of tabs (also have to cap the size of the tab buttons)
-  No cap, making the tab bar scrollable
-  Going to put a cap on the tab button size though
-Reorder the tab buttons by dragging (not doing this if its hella complex lol)
+Working on:
+Drop down menu for each task
+  so the desc and steps are hidden by default
+  ui would be a "v" button far right of the task title
+Making/deleting tasks
+  Delete button to the left of the drop down menu button 
+  Add task button on the bottom of the mini list
+  Add task button to the left of the delete button ("add task below")
+Making/deleting steps
+  Delete button or clicking off on an empty text content step would delete it
+  Enter button on a step would make a new one below it
+  As well as similar ui to the tasks
+Making/deleting desc
+  Delete button or clicking off on an empty text content desc would delete it
+  As well as a delete button for the desc on the far right
+  Add desc button only present if the desc isnt there currently (boolean in object?)
